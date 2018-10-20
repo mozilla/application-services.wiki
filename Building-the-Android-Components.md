@@ -23,6 +23,7 @@ At the end of this process you should have the following environment variables s
 - `NDK_HOME`
 - `ANDROID_NDK_TOOLCHAIN_DIR`
 - `ANDROID_NDK_API_VERSION`
+- `ANDROID_HOME`
 - `JAVA_HOME`
 
 These variables are required every time you build, so you should add them to
@@ -51,7 +52,17 @@ a rc file or similar so they persist between reboots etc.
         - When this is done, it should have set `$ANDROID_NDK_API_VERSION` (to 21),
           but you should add this to an rcfile as above.
 
-5. Build openssl and sqlcipher
+5. Install or locate Java
+    - Either install Java, or, if Android Studio is installed, you can probably find one
+      installed in a `jre` directory under the Android Studio directory.
+    - Set `JAVA_HOME` to this location and add it to your rc file.
+
+6. Install or locate the Android SDKs
+   - Install the Android SDKs. If Android Studio is involved, it may have already installed
+     them somewhere - use the "SDK Manager" to locate this location.
+   - Set `ANDROID_HOME` to this location and add it to your rc file.
+
+7. Build openssl and sqlcipher
     - `cd path/to/application-services/libs` (Same dir you were just in for step 4)
     - `./build-all.sh android` (Go make some coffee or something, this will take
        some time as it has to compile sqlcipher and openssl for x86, arm, and arm64).
@@ -59,12 +70,6 @@ a rc file or similar so they persist between reboots etc.
         - Check all environment variables mentions above are set and correct.
         - The following directories should exist, and point to standalone NDK
           toolchains `$ANDROID_NDK_TOOLCHAIN_DIR/{x86,arm,arm64}-$ANDROID_NDK_API_VERSION`.
-
-6. Install or find Java
-    - Either install Java, or, if Android Studio is installed, you can probably find one
-      installed in a `jre` directory under the Android Studio directory.
-    - Set `JAVA_HOME` to this location and add it to your rc file.
-
 
 ## Building
 
