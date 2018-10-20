@@ -23,6 +23,7 @@ At the end of this process you should have the following environment variables s
 - `NDK_HOME`
 - `ANDROID_NDK_TOOLCHAIN_DIR`
 - `ANDROID_NDK_API_VERSION`
+- `JAVA_HOME`
 
 These variables are required every time you build, so you should add them to
 a rc file or similar so they persist between reboots etc.
@@ -58,6 +59,12 @@ a rc file or similar so they persist between reboots etc.
         - Check all environment variables mentions above are set and correct.
         - The following directories should exist, and point to standalone NDK
           toolchains `$ANDROID_NDK_TOOLCHAIN_DIR/{x86,arm,arm64}-$ANDROID_NDK_API_VERSION`.
+
+6. Install or find Java
+    - Either install Java, or, if Android Studio is installed, you can probably find one
+      installed in a `jre` directory under the Android Studio directory.
+    - Set `JAVA_HOME` to this location and add it to your rc file.
+
 
 ## Building
 
