@@ -12,8 +12,7 @@ This document, and the build process itself, is a work-in-progress - please file
 only done once, things have probably been forgotten or over-simplified.
 Please file PRs if you notice errors or omissions here*
 
-This process should work OK on Mac and Linux. It might even work OK for some
-components on Windows, but that's currently a bit hit-and-miss.
+This process should work OK on Mac and Linux. It almost works on Windows (it probably could work under WSL, but that's not much use to the native Android Studio/gradle/maven etc.)
 
 Typically, this process only needs to be run once, although periodically you
 may need to repeat some steps (eg, rust updates should be done periodically)
@@ -38,7 +37,7 @@ a rc file or similar so they persist between reboots etc.
 2. Install `rustup` from https://rustup.rs:
     - If you already have it, run `rustup update`
     - Run `rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android`
-    - Run `rustup toolchain add beta` (TODO: this may not still be necessary, but just to be safe...).
+    - Run `rustup toolchain add beta` (TODO: this no longer appears necessary).
 
 3. Ensure your clone of `mozilla/application-services` is up to date.
 
@@ -59,7 +58,7 @@ a rc file or similar so they persist between reboots etc.
 
 6. Install or locate the Android SDKs
    - Install the Android SDKs. If Android Studio is involved, it may have already installed
-     them somewhere - use the "SDK Manager" to locate this location.
+     them somewhere - use the "SDK Manager" to identify this location.
    - Set `ANDROID_HOME` to this location and add it to your rc file.
 
 7. Build openssl and sqlcipher
@@ -80,13 +79,29 @@ environment variables mentioned above are in place.
 
 2. Ensure rust is up-to-date by running `rustup`
 
-3. The build are all performed by `./gradlew` and the general syntax used is
+3. The builds are all performed by `./gradlew` and the general syntax used is
    `./gradlew project:task`
 
    You can see a list of projects by executing `./gradlew projects` and a list
    of tasks by executing `./gradlew tasks`.
 
-   Most of the time you will want one of the `assemble` tasks - either
+### Publishing the components to your local maven repository.
+
+The easiest way to use the build is to have your Android project reference the component from your local maven repository - this is done by the `install` task - so:
+
+    ./gradlew install
+
+should work. Check your `~/.m2` directory (which is your local maven repo) for the components.
+
+You can also publish single projects - eg:
+
+    ./gradlew service-sync-places:install
+
+For more information about using the local maven repo, see this [android components guide](https://mozilla-mobile.github.io/android-components/contributing/testing-components-inside-app)
+
+### Other build types
+
+If you just want the build artifacts, you probably want one of the `assemble` tasks - either
    `assembleDebug` or `assembleRelease`.
 
 For example, to build a debug version of the places library, the command you
@@ -105,4 +120,4 @@ you will find:
 
 (You will probably notice that even though as used `assembleDebug`, the directory names are `release` - this may change in the future)
 
-You can then copy the files into your Android Studio project.
+You should also find the .kt files for the project somewhere there and in the right directory structure if that turns out to be useful.
