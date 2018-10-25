@@ -12,7 +12,7 @@ This document, and the build process itself, is a work-in-progress - please file
 only done once, things have probably been forgotten or over-simplified.
 Please file PRs if you notice errors or omissions here*
 
-This process should work OK on Mac and Linux. It almost works on Windows (it probably could work under WSL, but that's not much use to the native Android Studio/gradle/maven etc.)
+This process should work OK on Mac and Linux. It also works on [Windows via WSL by following these instructions](#using-windows).
 
 Typically, this process only needs to be run once, although periodically you
 may need to repeat some steps (eg, rust updates should be done periodically)
@@ -121,3 +121,69 @@ you will find:
 (You will probably notice that even though as used `assembleDebug`, the directory names are `release` - this may change in the future)
 
 You should also find the .kt files for the project somewhere there and in the right directory structure if that turns out to be useful.
+
+# Using Windows
+
+It's currently tricky to get some of these builds working on Windows, primarily due to our use of `sqlcipher` and `openssl`. However, by using the Windows Subsystem for Linux, it is possible to get builds working, but still have them published to your "native" local maven cache so it's available for use by a "native" Android Studio.
+
+As above, this document may be incomplete, so please edit or open PRs where necessary.
+
+In general, you will follow the exact same process outlined above, with one or 2 unique twists.
+
+## Setting up the build environment
+
+You need to install most of the build tools in WSL. This means you end up with many tools installed twice - once in WSL and once in "native" Windows - but the only cost of that is disk-space.
+
+You will need the following tools in WSL:
+
+* unzip - `sudo apt install unzip`
+
+* python - `sudo apt install python`
+
+* java - you may already have it? try `java -version`. Java ended up causing me grief (stuck at 100% CPU doing nothing), but google pointed at one popular way of installing java:
+
+    ```
+    sudo add-apt-repository ppa:webupd8team/java
+    sudo apt-get update
+    sudo apt-get install oracle-java8-installer
+    sudo apt install oracle-java8-set-default
+    ```
+
+* tcl, used for sqlcipher builds - `sudo apt install tcl`
+
+* Android SDKs - this process is much the same as for normal Linux - roughly
+
+  * visit https://developer.android.com/studio/, at the bottom of the page locate the current SDKs for linux
+at time of writing, this is https://dl.google.com/android/repository/sdk-tools-linux-4333796.zip
+
+    ```
+    cd ~
+    mkdir android-sdk
+    cd android-sdk
+    unzip {path-to.zip}
+    export ANDROID_HOME=$HOME/android-sdk
+    $ANDROID_HOME/tools/bin/sdkmanager "platforms;android-26"
+    $ANDROID_HOME/tools/bin/sdkmanager --licenses
+    ```
+
+(Note - it may be necessary to execute `$ANDROID_HOME/tools/bin/sdkmanager "build-tools;26.0.2" "platform-tools" "platforms;android-26" "tools"`, but may not! See also [this gist](https://gist.github.com/fdmnio/fd42caec2e5a7e93e12943376373b7d0) which google found for me and might have useful info.
+
+* Follow all the other steps above - eg, you still need the NDK setup in WSL and all environment variables above set.
+
+## Configure Maven
+
+We now want to configure maven to use the native windows maven repository - then, when doing `./gradlew install` from WSL, it ends up in the Windows maven repo.
+
+* Execute `sudo apt install maven` - this should have created a `~/.m2` folder as the WSL maven repository. In this directory, create a file `~/.m2/settings.xml` with the content:
+
+    ```
+    <settings>
+      <localRepository>/mnt/c/Users/{username}/.m2/repository</localRepository>
+    </settings>
+    ```
+
+  (obviously with {username} adjusted appropriately)
+
+* Now you should be ready to roll - `./gradlew install` should complete and publish the components to your native maven repo!
+
+\o/
