@@ -87,15 +87,15 @@ environment variables mentioned above are in place.
 
 ### Publishing the components to your local maven repository.
 
-The easiest way to use the build is to have your Android project reference the component from your local maven repository - this is done by the `install` task - so:
+The easiest way to use the build is to have your Android project reference the component from your local maven repository - this is done by the `publishToMavenLocal` task - so:
 
-    ./gradlew install
+    ./gradlew publishToMavenLocal
 
 should work. Check your `~/.m2` directory (which is your local maven repo) for the components.
 
 You can also publish single projects - eg:
 
-    ./gradlew service-sync-places:install
+    ./gradlew service-sync-places:publishToMavenLocal
 
 For more information about using the local maven repo, see this [android components guide](https://mozilla-mobile.github.io/android-components/contributing/testing-components-inside-app)
 
