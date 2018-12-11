@@ -149,7 +149,7 @@ You will need the following tools in WSL:
     sudo apt install oracle-java8-set-default
     ```
 
-* tcl, used for sqlcipher builds - `sudo apt install tcl`
+* tcl, used for sqlcipher builds - `sudo apt install tcl-dev`
 
 * Android SDKs - this process is much the same as for normal Linux - roughly
 
