@@ -1,3 +1,7 @@
+# Latest docs are at https://mozilla.github.io/application-services/docs/applications/welcome.html
+
+# OLD DOC:
+
 This is a companion to the [equivalent instructions for the android-components repository](https://mozilla-mobile.github.io/android-components/contributing/testing-components-inside-app).
 
 Modern Gradle supports [composite builds](https://docs.gradle.org/current/userguide/composite_builds.html), which allows to substitute on-disk projects for binary publications.  Composite builds transparently accomplish what is usually a frustrating loop of:
