@@ -1,4 +1,7 @@
-# Doing a local build of the Android Components:
+# Latest docs are at https://mozilla.github.io/application-services/docs/applications/welcome.html
+
+# OLD DOC:
+## Doing a local build of the Android Components:
 
 This document describes how to make local builds of the Android components in
 this repository. Most consumers of these components *do not* need to follow
